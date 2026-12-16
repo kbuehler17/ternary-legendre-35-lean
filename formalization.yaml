@@ -70,7 +70,8 @@ related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.24630537"
     relationship: "prior proof of the same statement"
     note: >-
-      Mike Cannon, 2026-11-28. Lean certificates for lengths 35, 38, 41 and 44.
+      Mike Cannon, 2026-11-28. Published Lean certificates for lengths 35, 38, 41 and 44
+      (github.com/Mike-Cannon/ternary-legendre-pairs), not rebuilt here.
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2611.31067/TernaryLegendre.lean"
     relationship: "other"
     note: >-
