@@ -123,10 +123,10 @@ alignment:
   namespace: "Arxiv.«2611.31067»"
   statements:
     - source: "Conjecture 10 of arXiv:2611.31067 at l = 35"
-      lean: "Arxiv.«2611.31067».ternary_legendre_35"
+      lean: "TernaryLegendre35.ternary_legendre_35"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution via TLP35.ternary_legendre_35_witness."
+      note: "Proved in Solution via Arxiv.«2611.31067».ternary_legendre_35_witness. Declared outside the formal-conjectures namespace because Palomar requires canonical identifier components; the FC PR names it ternary_legendre_conjecture.variants.l35."
 
 acknowledgements: >-
   Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the definitions.

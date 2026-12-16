@@ -1,6 +1,6 @@
 # A ternary Legendre pair of length 35 in Lean 4
 
-`Arxiv.«2611.31067».ternary_legendre_35 : ∃ a b : Fin 35 → ℂ, IsTernaryLegendrePair a b` is proved, with no `sorry` and no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+`TernaryLegendre35.ternary_legendre_35 : ∃ a b : Fin 35 → ℂ, Arxiv.«2611.31067».IsTernaryLegendrePair a b` is proved, with no `sorry` and no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 This is a formalization of a known result, not a discovery. The length 35 case of Conjecture 10 of Kotsireas, Liu and Winterhof, *k-ary Legendre pairs* (arXiv:2611.31067), was settled before this project began (see "Prior work" below). The conjecture says ternary Legendre pairs exist at every length ℓ ≡ 2 (mod 3); the paper settles every admissible ℓ ≤ 32. The general conjecture is still open.
 

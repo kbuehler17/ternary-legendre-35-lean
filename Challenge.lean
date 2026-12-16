@@ -31,8 +31,10 @@ def IsTernaryLegendrePair {ℓ : ℕ} (a b : Fin ℓ → ℂ) : Prop :=
     ∀ s : Fin ℓ, s.val ≠ 0 →
       periodicAutocorrelation a s + periodicAutocorrelation b s = -2
 
-/-- A ternary Legendre pair of length 35 exists. -/
-theorem ternary_legendre_35 : ∃ a b : Fin 35 → ℂ, IsTernaryLegendrePair a b := by
-  sorry
-
 end Arxiv.«2611.31067»
+
+/-- A ternary Legendre pair of length 35 exists. Stated outside the formal-conjectures namespace
+because Palomar requires canonical Lean identifier components in declaration names. -/
+theorem TernaryLegendre35.ternary_legendre_35 :
+    ∃ a b : Fin 35 → ℂ, Arxiv.«2611.31067».IsTernaryLegendrePair a b := by
+  sorry
