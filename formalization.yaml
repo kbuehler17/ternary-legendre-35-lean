@@ -1,0 +1,133 @@
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "A ternary Legendre pair of length 35 (Kotsireas-Liu-Winterhof Conjecture 10, l = 35)"
+  description: >-
+    A Lean 4 proof that a ternary Legendre pair of length 35 exists: two words of length 35 over
+    the complex cube roots of unity whose periodic autocorrelations sum to -2 at every nonzero
+    shift, stated with the formal-conjectures definitions. The pair is explicit. A single
+    decide +kernel checks the difference-exponent counts (22, 24, 24) at every nonzero shift, and
+    1 + w + w^2 = 0 finishes the proof. This formalizes a known result: Qianghao Wu published an
+    equivalent pair and a Lean proof on 2026-11-25 (doi:10.5281/zenodo.24531164). This project is an
+    independent rediscovery and a further Lean proof. The general conjecture remains open.
+  authors:
+    - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kevin Buehler"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["05B10", "94A55"]
+
+sources:
+  - title: "k-ary Legendre pairs"
+    authors:
+      - "Ilias S. Kotsireas"
+      - "Huaning Liu"
+      - "Arne Winterhof"
+    type: "article"
+    id: "arXiv:2611.31067"
+    relationship: "formalizes"
+    note: >-
+      Conjecture 10 asserts ternary Legendre pairs exist at every length l = 2 mod 3. The paper
+      settles l <= 32. This project formalizes the l = 35 instance, settled earlier (Wu; see below).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A ternary Legendre pair of length 35"
+    authors:
+      - "Qianghao Wu"
+    type: "dataset"
+    id: "doi:10.5281/zenodo.24531164"
+    relationship: "other"
+    note: >-
+      Zenodo, 2026-11-25. Gives a length-35 pair (invariant under j -> 6j mod 35) and a Lean 4
+      proof. Code at https://github.com/KenWuqianghao/kenwu-lab. The pair proved here is
+      equivalent to Wu's under the standard symmetries. This project found it independently.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Ternary Legendre pairs of lengths 35, 38, 41 and 44"
+    authors:
+      - "Mike Cannon"
+    type: "dataset"
+    id: "doi:10.5281/zenodo.24630537"
+    relationship: "other"
+    note: >-
+      Zenodo, 2026-11-28. A rediscovery with Lean certificates at four lengths, including 35. Its
+      priority note also records the 2026-11-25 deposit of Moreno-Mejia and Jimenez-Hernandez
+      (doi:10.5281/zenodo.24526883) with pairs of lengths 35, 41 and 44.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/KenWuqianghao/kenwu-lab/tree/ternary-legendre-pair-35-v1/results/ternary-legendre-pair-35"
+    relationship: "prior proof of the same statement"
+    note: >-
+      Qianghao Wu, 2026-11-25 (doi:10.5281/zenodo.24531164). A Lean 4 proof that a ternary
+      Legendre pair of length 35 exists, with its own statement of the definitions. This project
+      was developed independently on 2026-12-16 and does not use that proof.
+  - id: "https://doi.org/10.5281/zenodo.24630537"
+    relationship: "prior proof of the same statement"
+    note: >-
+      Mike Cannon, 2026-11-28. Lean certificates for lengths 35, 38, 41 and 44.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2611.31067/TernaryLegendre.lean"
+    relationship: "other"
+    note: >-
+      periodicAutocorrelation and IsTernaryLegendrePair are copied verbatim from this file
+      (namespace Arxiv.«2611.31067»). Upstream states the general conjecture
+      ternary_legendre_conjecture; this project proves its l = 35 instance.
+
+status:
+  scope: >-
+    Proves exactly the l = 35 instance of ternary_legendre_conjecture for the formal-conjectures
+    definitions, with nothing weakened and no added hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Fermat, an AI mathematics assistant (Claude Code agent) working for Kevin Buehler"
+      tool_setup: "C search (orbit-restricted, invariance under j -> 6j mod 35); Lean 4 v4.37.0-rc2 with a local Mathlib; no native_decide."
+      cost:
+        wall_time: "about two hours of agent time on 2026-12-16"
+        spend_usd: "not tracked"
+        hardware: "shared sandbox, 6 CPUs and 12 GB RAM"
+      prompting_notes: >-
+        Kevin Buehler chose the target and asked for a witness, an independent check, and then a
+        Lean proof. Prior work by Wu and Cannon was found after the search; credits were then added.
+  spend_usd: "not tracked"
+  notes: >-
+    The witness was found and the proof written by an AI agent. The statement and definitions
+    were copied from formal-conjectures, not written by the agent. Correctness rests on the
+    Lean kernel. Kevin Buehler re-checked the witness independently before the Lean work.
+
+fidelity:
+  divergences: "None known. The definitions are verbatim from formal-conjectures."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    lake build succeeds; #print axioms gives propext, Classical.choice, Quot.sound. Definitions
+    in Challenge.lean and TLP35.lean match formal-conjectures character for character, including
+    docstrings. lake comparator was not run (bwrap unavailable). The witness was also checked by
+    an independent exact Z[w] script.
+
+alignment:
+  namespace: "Arxiv.«2611.31067»"
+  statements:
+    - source: "Conjecture 10 of arXiv:2611.31067 at l = 35"
+      lean: "Arxiv.«2611.31067».ternary_legendre_35"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution via TLP35.ternary_legendre_35_witness."
+
+acknowledgements: >-
+  Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the definitions.
+  Kotsireas, Liu and Winterhof for the conjecture. Qianghao Wu for the 2026-11-25 pair and Lean proof
+  of the l = 35 case, and Mike Cannon for the 2026-11-28 deposit and its priority record.
